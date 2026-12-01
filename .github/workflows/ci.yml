@@ -1,6 +1,7 @@
 name: CI
 
-# Runs on every pull request and every push to main. The package jobs below
+# Runs on every pull request and every push to main or oca-on-main (the
+# fork's default branch). The package jobs below
 # are conditional on what the change touches (see `changes`); the cheap jobs
 # always run.
 #
@@ -15,7 +16,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, oca-on-main]
 
 # Cancel in-progress CI when a new push arrives on the same branch
 concurrency:
