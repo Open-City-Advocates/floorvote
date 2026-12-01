@@ -53,7 +53,7 @@ describe('isSuperadminEmailViaCentral — cached allowlist (D3)', () => {
   })
 
   it('stops waiting on a hung fetch after the cap and answers unknown', async () => {
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] })
     try {
       vi.spyOn(centralFetchMod, 'centralFetch').mockImplementation(() => new Promise<Response>(() => {}))
 
